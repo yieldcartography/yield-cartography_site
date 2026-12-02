@@ -151,6 +151,10 @@
     <div class="brow-head"><span class="brow-title">Liquidity · BondSpot panel, monthly</span><a class="brow-link" href="/liquidity/">liquidity →</a></div>
   </div>
 
+  <div class="brow g-liq" id="row-agency">
+    <div class="brow-head"><span class="brow-title">Off-budget agency &middot; BGK complex vs the Treasury curve</span><a class="brow-link" href="/agency/">agency →</a></div>
+  </div>
+
   <div class="brow g-meta" id="row-meta">
     <div class="brow-head"><span class="brow-title">Vintage &amp; explore</span><a class="brow-link" href="/#freshness">full data lineage →</a></div>
   </div>
@@ -200,7 +204,7 @@
 })();
 </script>
 <script>
-let DATA = null, MPC = null, ORC = null, TR = null, VOL = null;
+let DATA = null, MPC = null, ORC = null, TR = null, VOL = null; let AGY = null;
 
 const FLAGS = {
   pl: '<svg viewBox="0 0 15 11" width="14" height="10"><rect width="15" height="5.5" fill="#f5f5f5" stroke="#d0d0d0" stroke-width="0.5"/><rect y="5.5" width="15" height="5.5" fill="#dc143c"/></svg>',
@@ -570,6 +574,23 @@ function showBuildBadge(){
     el.textContent = 'data: ' + DATA.meta.build_ts.slice(0, 10) + ' build';
 }
 
+function rowAgency(){
+  const el = document.getElementById('row-agency');
+  if (!AGY){ el.style.display = 'none'; return; }
+  let h = el.innerHTML;
+  const dsub = d => 'vs 13 weeks ago <span class="' +
+    (d >= 0 ? 'up' : 'dn') + '">' + (d >= 0 ? '▲+' : '▼−') +
+    Math.abs(d).toFixed(1) + ' bp</span>';
+  h += tile('/agency/', 'listed amount', 'PLN ' + AGY.listed_bn.toFixed(1) + 'bn',
+    AGY.n_fix + ' fixed + ' + AGY.n_frn + ' FRN series · ' + AGY.asof);
+  h += tile('/agency/', 'credit spread · 2y', '+' + AGY.s2.toFixed(1) + ' bp', dsub(AGY.d2));
+  h += tile('/agency/', 'credit spread · 5y', '+' + AGY.s5.toFixed(1) + ' bp', dsub(AGY.d5));
+  h += tile('/agency/', 'credit spread · 10y', '+' + AGY.s10.toFixed(1) + ' bp', dsub(AGY.d10));
+  h += tile('/agency/', 'maturing ≤ 12m', 'PLN ' + AGY.mat12_bn.toFixed(1) + 'bn',
+    AGY.mat12_names.length ? AGY.mat12_names.join(', ') : 'no maturities in the window');
+  el.innerHTML = h;
+}
+
 async function load(){
   const r = await fetch('/data/yields.json?v=7');
   DATA = await r.json();
@@ -589,8 +610,12 @@ async function load(){
     const r5 = await fetch('/data/vols_tiles.json?v=1');
     VOL = await r5.json();
   } catch (e) { VOL = null; }
+  try {
+    const r6 = await fetch('/data/agency_tiles.json?v=1');
+    AGY = await r6.json();
+  } catch (e) { AGY = null; }
   showBuildBadge();
-  rowCurve(); rowRf(); rowTp(); rowPolicy(); rowXm(); rowTr(); rowVol(); rowLiq(); rowMeta();
+  rowCurve(); rowRf(); rowTp(); rowPolicy(); rowXm(); rowTr(); rowVol(); rowLiq(); rowAgency(); rowMeta();
 }
 load();
 </script>
