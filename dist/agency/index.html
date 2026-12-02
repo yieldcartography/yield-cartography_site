@@ -11,10 +11,20 @@
 <script src="https://cdn.plot.ly/plotly-2.35.2.min.js"></script>
 <style>
       padding:0 16px;color:var(--ink);background:var(--bg)}
- .ptitle{font-family:var(--mono);font-size:12.5px;letter-spacing:1.8px;
-      color:var(--accent);font-weight:700;text-transform:uppercase;
-      margin:2px 0 8px 0}
- .pdesc{font-size:12.5px;color:var(--muted);line-height:1.5;margin:0 0 10px 0}
+ .fig h3{font-family:var(--mono);font-size:12px;text-transform:uppercase;
+      letter-spacing:1.2px;margin:0 0 6px 0;color:var(--accent);
+      font-weight:600}
+ details.intro{background:var(--panel);border:1px solid var(--rule);
+      border-radius:4px;padding:14px 18px;margin:0 0 18px 0}
+ details.intro>summary{cursor:pointer;font-family:var(--mono);
+      font-size:11.5px;font-weight:600;text-transform:uppercase;
+      letter-spacing:.5px;color:var(--accent)}
+ details.intro p{font-size:13px;line-height:1.55;color:var(--ink-soft);
+      margin:8px 0}
+ .small-note{font-family:var(--mono);font-size:10.5px;color:var(--muted);
+      letter-spacing:.3px;margin:6px 0 0 0}
+ .fig p.note{font-size:12.5px;color:var(--muted);line-height:1.5;
+      margin:0 0 10px 0}
  .psrc{font-size:11px;color:var(--muted);line-height:1.5;margin-top:10px}
  .psrc b{color:var(--ink-soft)}
  .sub{color:var(--muted);font-size:12px;margin:0 0 18px 0}
@@ -28,7 +38,7 @@
  th,td{padding:5px 8px;border-bottom:1px solid #eee;text-align:right}
  th:first-child,td:first-child{text-align:left}
  th{background:var(--accent-tint);font-weight:600;color:var(--ink-soft)}
- .note{font-size:11px;color:var(--muted);line-height:1.5;margin-top:14px}
+
  button{font-family:var(--mono);font-size:11px;padding:4px 12px;
       margin-right:6px;border:1px solid var(--rule);background:var(--bg);
       border-radius:3px;cursor:pointer;color:var(--ink-soft)}
@@ -109,7 +119,7 @@
     <a href="/lt/" data-tip="Smith-Wilson extrapolation of the curve to 100 years under EIOPA Solvency II">LT</a>
     <a href="/debt/" data-tip="Treasury wholesale bonds: maturity profile since 2005 and a ten-year rollover simulator">debt</a>
     <a href="/agency/" class="active" data-tip="Off-budget agency bonds (BGK): one credit spread curve over the Treasury fit, primary auctions since 2020, maturity profile">agency</a>
-    <a href="/des/" class="active" data-tip="One bond under the microscope: schedule, auctions, turnover, rich/cheap, bid-ask (registered)">des</a>
+    <a href="/des/" data-tip="One bond under the microscope: schedule, auctions, turnover, rich/cheap, bid-ask (registered)">des</a>
     <a href="/eh-tests/" data-tip="Expectations-hypothesis tests on the Polish, US and euro-area curves">EH</a>
     <a href="/media/" data-tip="Shorts (two-page paper summaries) and 4K yield-curve time-lapse movies">media</a>
     <a href="/about/" data-tip="Methodology, data sources, publications with DOIs, and contact">about</a>
@@ -118,7 +128,7 @@
 
 <main>
 
-<h1>Off-budget debt: BGK/agency bonds, one credit curve over LW-NSS</h1>
+<h1 style="margin:18px 0 6px 0;font-size:24px;letter-spacing:-0.3px">Off-budget debt &mdash; BGK agency bonds priced on the Treasury curve</h1>
 <p class="sub">10 fixed + 5 FRN series, PLN 210.6bn listed ·
 quotes: GPW archive (Catalyst), trades only · curve: daily LW-NSS fit ·
 as of 2026-12-02</p>
@@ -141,9 +151,26 @@ as of 2026-12-02</p>
   <div class="delta">+20.2 bp vs 13 weeks ago</div></div>
 </div>
 
+<details class="intro">
+  <summary>What this tab shows &middot; how to read it</summary>
+  <p>The off-budget complex: bonds issued by BGK on behalf of the COVID-19
+  Response Fund, the Aid Fund and the Armed Forces Support Fund, State
+  Treasury guaranteed and counted in the EU's EDP debt measure, but outside
+  the state budget and the Treasury bond universe. Every traded session of
+  every fixed-coupon series is priced against that day's LW-NSS fit of the
+  Treasury panel, and the difference is the credit spread.</p>
+  <p><b>Market spread</b> is the last traded print of a series vs the curve.
+  <b>Model spread</b> is the fitted credit curve read at the series'
+  maturity, available for every fixed series including never-traded ones.
+  <b>Primary spread</b> is the size-weighted mean issue spread of the
+  series' auction tranches since 2020. FRN series carry no spread by
+  construction. Click any row of the bond panel to unfold the full one-bond
+  view.</p>
+</details>
+
 <div class="fig panel">
- <div class="panel-head-row"><div class="ptitle">Bond panel</div></div>
- <p class="pdesc">Click any row to unfold the single-bond view in place:
+ <div class="panel-head-row"><h3 style="margin:0">Bond panel</h3></div>
+ <p class="note">Click any row to unfold the single-bond view in place:
  coupon schedule, YTM against the curve, spread history, prices and
  volumes. Click again to fold it back.</p>
  <table data-figtable><thead><tr><th>series</th><th>type</th><th>coupon</th>
@@ -170,8 +197,8 @@ as of 2026-12-02</p>
 </div>
 
 <div class="fig panel">
- <div class="panel-head-row"><div class="ptitle">Spread curve and traded spreads</div></div>
- <p class="pdesc">Every full dot is the last traded session of a fixed-coupon
+ <div class="panel-head-row"><h3 style="margin:0">Spread curve and traded spreads</h3></div>
+ <p class="note">Every full dot is the last traded session of a fixed-coupon
  BGK series in the shown week, with the spread computed as its dirty-price
  annual-compounding YTM minus the curve-implied YTM of the same cashflows on
  that day's LW-NSS zero curve. The solid line is the credit curve implied
@@ -214,8 +241,8 @@ as of 2026-12-02</p>
 </div>
 
 <div class="fig panel">
- <div class="panel-head-row"><div class="ptitle">Primary-market issue spreads</div></div>
- <p class="pdesc">Every primary tranche of a fixed-coupon FPC series since
+ <div class="panel-head-row"><h3 style="margin:0">Primary-market issue spreads</h3></div>
+ <p class="note">Every primary tranche of a fixed-coupon FPC series since
  the programme started in April 2020: the YTM implied by the issue price
  at settlement minus the curve-implied YTM of the same cashflows on the
  settlement day's LW-NSS curve. Open markers are auction stop prices from
@@ -242,8 +269,8 @@ as of 2026-12-02</p>
 
 
 <div class="fig panel">
- <div class="panel-head-row"><div class="ptitle">Maturity and interest profile</div></div>
- <p class="pdesc">Principal bars place each series' full current listed
+ <div class="panel-head-row"><h3 style="margin:0">Maturity and interest profile</h3></div>
+ <p class="note">Principal bars place each series' full current listed
  issue size in its maturity quarter, interest payments fall in their
  actual payment quarter (the maturity anniversary), matching the
  quarterly bucketing of the debt tab. Fixed-coupon interest is contractual
@@ -266,7 +293,7 @@ as of 2026-12-02</p>
 <div id="dc1" style="height:360px"></div>
 </div>
 
-<p class="note">Conventions throughout: annual
+<p class="small-note">Conventions throughout: annual
  coupon on the maturity anniversary, ACT/ACT ICMA accrued, T+2 settlement,
  annual-compounding YTM on dirty prices, spreads vs the daily LW-NSS fit of
  the Treasury BondSpot Poland panel. Methodology of the underlying curve:
