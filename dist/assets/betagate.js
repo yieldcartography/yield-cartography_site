@@ -10,8 +10,6 @@
   var CODE = 'beta';
   var KEY = 'yc_beta';
   var BETA_TABS = [
-    { href: '/agency/', label: 'agency*',
-      tip: 'Off-budget agency bonds (BGK): credit spread curve, primary auctions, maturity profile' }
   ];
 
   function unlocked() {
