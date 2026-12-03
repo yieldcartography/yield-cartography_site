@@ -1,1 +1,1 @@
-{"date":"2026-12-02","nbp":3.802,"moves":[{"h_m":3,"brw_dbp":3.5,"brw_moves":0.14},{"h_m":6,"brw_dbp":7.4,"brw_moves":0.3}],"oracle":{"market_score":0.14,"market_d3_bp":3.5,"tone_score":0.462,"tone_date":"2026-09-09","score":0.236,"p_cut":0.0,"p_hike":0.236,"p_hold":0.764}}
+{"date":"2026-12-03","nbp":3.802,"moves":[{"h_m":3,"brw_dbp":0.5,"brw_moves":0.02},{"h_m":6,"brw_dbp":1.4,"brw_moves":0.06}],"oracle":{"market_score":0.02,"market_d3_bp":0.5,"tone_score":0.462,"tone_date":"2026-09-09","score":0.152,"p_cut":0.0,"p_hike":0.152,"p_hold":0.848}}
