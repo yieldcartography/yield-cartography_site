@@ -11,6 +11,11 @@
   Cache-Control: public, max-age=60
   Content-Type: application/json; charset=utf-8
 
+/data/ff_futures.csv
+  Content-Type: text/csv; charset=utf-8
+  Access-Control-Allow-Origin: *
+  Cache-Control: public, max-age=300
+
 # --- Embeddable charts: allow framing from GRAPE only ---
 # GRAPE domain confirmed 2026-06-26: grape.org.pl (www kept as alias).
 /curves/*
