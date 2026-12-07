@@ -271,7 +271,8 @@ async function ingestMetrics(req, env) {
 
 const HIT_PATHS = ["/", "/curves/", "/cockpit/", "/term-premia/", "/vols/",
   "/oracle/", "/mpc/", "/liquidity/", "/total-return/", "/eh-tests/",
-  "/lt/", "/debt/", "/des/", "/media/", "/about/", "/alerts/", "/slides/"];
+  "/lt/", "/debt/", "/agency/", "/des/", "/media/", "/about/", "/alerts/",
+  "/slides/"];
 
 // Anonymous page-view aggregates for the admin dashboard. By design this
 // stores ONLY (day, path, registered-flag) counters: no user id, no IP, no
