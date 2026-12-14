@@ -1,18 +1,18 @@
 {
  "source": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?type=daily_treasury_yield_curve",
  "mirror_of": "U.S. Department of the Treasury, Daily Treasury Par Yield Curve Rates",
- "updated_utc": "2026-12-11T22:23:11Z",
+ "updated_utc": "2026-12-14T22:09:23Z",
  "first_date": "1990-01-02",
- "last_date": "2026-12-11",
- "n_rows_full": 9243,
- "n_rows_recent": 736,
+ "last_date": "2026-12-14",
+ "n_rows_full": 9244,
+ "n_rows_recent": 737,
  "files": {
   "full_csv": "ust_par_daily.csv",
   "recent_csv": "ust_par_recent.csv",
   "recent_json": "ust_par_recent.json"
  },
  "latest": {
-  "date": "2026-12-11",
+  "date": "2026-12-14",
   "tenors": [
    "1 Mo",
    "1.5 Month",
@@ -31,19 +31,19 @@
   ],
   "values": [
    4.29,
-   4.32,
-   4.38,
-   4.37,
-   4.47,
-   4.55,
+   4.34,
+   4.39,
+   4.39,
+   4.5,
+   4.58,
    4.69,
-   4.74,
    4.72,
-   4.73,
-   4.8,
-   4.88,
-   5.3,
-   5.26
+   4.7,
+   4.7,
+   4.76,
+   4.86,
+   5.28,
+   5.24
   ]
  },
  "download_problems": []
