@@ -20,7 +20,7 @@
   var COUNTDOWN_FROM = new Date('2026-10-28T00:00:00+02:00');
   var NOW = new Date();
   var PATH = window.location.pathname;
-  var RESERVED = ['/vols/', '/oracle/', '/lt/', '/debt/', '/des/'];
+  var RESERVED = ['/vols/', '/oracle/', '/lt/', '/ltfx/', '/debt/', '/des/'];
   var DELAYED = ['/curves/', '/cockpit/', '/term-premia/', '/mpc/', '/liquidity/',
                  '/total-return/', '/eh-tests/'];
 

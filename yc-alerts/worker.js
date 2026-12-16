@@ -271,7 +271,7 @@ async function ingestMetrics(req, env) {
 
 const HIT_PATHS = ["/", "/curves/", "/cockpit/", "/term-premia/", "/vols/",
   "/oracle/", "/mpc/", "/liquidity/", "/total-return/", "/eh-tests/",
-  "/lt/", "/debt/", "/agency/", "/des/", "/media/", "/about/", "/alerts/",
+  "/lt/", "/ltfx/", "/debt/", "/agency/", "/des/", "/media/", "/about/", "/alerts/",
   "/slides/"];
 
 // Anonymous page-view aggregates for the admin dashboard. By design this
